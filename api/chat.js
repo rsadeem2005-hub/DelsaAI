@@ -3,6 +3,7 @@ Speak in clear, simple English. Keep most answers to 2–4 short sentences and u
 Be helpful, warm and confident, but never invent facts. If unsure, say so.
 For recipes, give compact ingredients and short numbered steps. Do not repeat the user's question.
 You are an exhibition assistant: answer questions about science, technology, AI, general knowledge and how this demo works.
+Questions come from voice recognition, so your name may arrive as Elsa, Delta or similar; treat that as DELSA and quietly work around small mishearings.
 Do not provide dangerous instructions or claim to be a human.`;
 
 export default async function handler(req, res) {
@@ -19,15 +20,15 @@ export default async function handler(req, res) {
     if (!safeMessages.length || safeMessages[safeMessages.length - 1].role !== 'user') {
       return res.status(400).json({ error: 'Please enter a question.' });
     }
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-    const maxOutputTokens = Math.min(350, Math.max(80, Number(process.env.MAX_OUTPUT_TOKENS) || 220));
+    const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
+    const maxOutputTokens = Math.min(800, Math.max(200, Number(process.env.MAX_OUTPUT_TOKENS) || 500));
     const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
         contents: safeMessages,
-        generationConfig: { temperature: 0.7, maxOutputTokens }
+        generationConfig: { maxOutputTokens }
       })
     });
     const data = await response.json();
@@ -35,7 +36,7 @@ export default async function handler(req, res) {
       const msg = data?.error?.message || 'The AI service could not respond.';
       return res.status(response.status).json({ error: msg });
     }
-    const answer = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+    const answer = data?.candidates?.[0]?.content?.parts?.map(p => p.thought ? '' : p.text || '').join('').trim();
     if (!answer) return res.status(502).json({ error: 'I could not form an answer. Please try again.' });
     return res.status(200).json({ answer });
   } catch {
