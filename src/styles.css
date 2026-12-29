@@ -76,54 +76,18 @@ footer{height:54px;border-top:1px solid #8befff20;display:flex;align-items:cente
 .arm-2 img,.arm-2 video{transform:rotate(180deg)}
 .arm-3 img,.arm-3 video{transform:rotate(270deg)}
 
-
-/* DELSA single-angle hologram mode: one enlarged half-body character, no four-way cross. */
-.holo-only{
-  position:fixed; inset:0; width:100vw; height:100vh; height:100dvh;
-  overflow:hidden; background:#000; color:#dffcff;
-  isolation:isolate;
-}
-.holo-single-avatar{
-  --delsa-size: min(92vw, 88vh);
-  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-  padding: clamp(8px, 2.5vh, 24px) clamp(8px, 3vw, 36px) clamp(54px, 9vh, 86px);
-  pointer-events:none;
-}
-.holo-avatar-content{
-  width:var(--delsa-size); height:100%; max-width:96vw; max-height:100%;
-  display:flex; align-items:center; justify-content:center;
-}
-.holo-avatar-content img{
-  display:block; width:100%; height:100%; max-width:100%; max-height:100%;
-  object-fit:contain; object-position:center center;
-  filter:none; user-select:none; -webkit-user-drag:none;
-  transform-origin:50% 65%; animation:delsa-idle-breathe 5s ease-in-out infinite;
-}
-.holo-single-avatar.mood-listening img{animation:delsa-listening 1.8s ease-in-out infinite}
-.holo-single-avatar.mood-thinking img{animation:delsa-thinking 2.4s ease-in-out infinite}
-.holo-single-avatar.mood-speaking img{animation:delsa-speaking 1.15s ease-in-out infinite}
-@keyframes delsa-idle-breathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-.45%) scale(1.008)}}
-@keyframes delsa-listening{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-.35%) scale(1.006)}}
-@keyframes delsa-thinking{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-.25%) scale(1.004)}}
-@keyframes delsa-speaking{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-.6%) scale(1.012)}}
-.holo-mic-button{
-  position:absolute; right:max(14px, env(safe-area-inset-right));
-  bottom:max(14px, env(safe-area-inset-bottom)); z-index:20;
-  width:42px; height:42px; border-radius:50%; padding:0;
-  display:grid; place-items:center; border:1px solid #60758a;
-  background:#17283a; color:#c6e9f4; box-shadow:none;
-  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
-}
-.holo-mic-button.active{background:#254e68; border-color:#75c9e8; color:#fff}
-.holo-mic-button.error{border-color:#b76a79}
-.holo-display-error{position:absolute;left:12px;right:68px;bottom:max(14px, env(safe-area-inset-bottom));z-index:21;
-  color:#ffd5dc;background:#241017e8;border:1px solid #9b5363;border-radius:8px;padding:9px 12px;font-size:11px}
-@media (orientation:landscape){
-  .holo-single-avatar{padding-top:2vh;padding-bottom:7vh}
-  .holo-avatar-content{--delsa-size:min(82vw, 91vh);}
-}
-@media (orientation:portrait){
-  .holo-single-avatar{padding-bottom:76px}
-  .holo-avatar-content{--delsa-size:min(94vw, 78vh);}
-}
-@media(prefers-reduced-motion:reduce){.holo-avatar-content img{animation:none!important}}
+/* Holo mode: enlarged square cross, no visible controls */
+.holo-display-grid{display:block;inset:auto;left:50%;top:50%;width:min(100vw,100vh);height:min(100vw,100vh);transform:translate(-50%,-50%)}
+.holo-display-grid .hologram-arm{position:absolute;width:36%;height:36%}
+.holo-display-grid .arm-0{left:32%;top:0}
+.holo-display-grid .arm-1{right:0;top:32%}
+.holo-display-grid .arm-2{left:32%;bottom:0}
+.holo-display-grid .arm-3{left:0;top:32%}
+.holo-display-grid .hologram-cross-center{display:none}
+.holo-display-grid .hologram-arm img,.holo-display-grid .hologram-arm video{filter:drop-shadow(0 0 6px #18d8e8aa)}
+.holo-hidden-talk,.holo-hidden-exit{position:absolute;z-index:50;border:0;background:transparent;width:110px;height:110px;padding:0;outline:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
+.holo-hidden-talk{right:0;bottom:0}
+.holo-hidden-exit{left:0;top:0;width:70px;height:70px}
+.holo-hidden-talk i{position:absolute;right:8px;bottom:8px;width:5px;height:5px;border-radius:50%;background:transparent}
+.holo-hidden-talk.listening i{background:#22d8e8}
+.holo-hidden-talk.thinking i{background:#9c62ff}
