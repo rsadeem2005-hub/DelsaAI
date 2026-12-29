@@ -18,8 +18,8 @@ A React + Three.js exhibition app with a procedural animated 3D hijabi avatar, G
 2. Import the repository at https://vercel.com/new.
 3. In Vercel → Project → Settings → Environment Variables, add:
    - `GEMINI_API_KEY` = your Google AI Studio API key
-   - `GEMINI_MODEL` = `gemini-2.5-flash` (change if your Google account uses a different available model)
-   - `MAX_OUTPUT_TOKENS` = `220`
+   - `GEMINI_MODEL` = `gemini-3.5-flash-lite` (change if your Google account uses a different available model)
+   - `MAX_OUTPUT_TOKENS` = `500`
 4. Redeploy after adding environment variables.
 5. Open the deployed HTTPS URL on the tablet. Allow microphone permission.
 
@@ -108,3 +108,10 @@ The top-right corner contains the Talk to DELSA microphone button, Hey Delsa tog
 6. For the pyramid layout, open the local URL with `?display=holo`.
 
 For microphone access, use `localhost` during development or HTTPS after deployment. Browser wake-word recognition is best-effort and can stop when the browser suspends the tab or microphone access is interrupted.
+
+
+## Holo mode controls (replaces the earlier corner controls and wake phrase)
+
+- Enter with **Holo mode** in the normal screen, or open `?display=holo`.
+- Invisible talk button: bottom-right corner (Space/Enter also work). A tiny dot shows listening or thinking.
+- Exit: press and hold the top-left corner for 2 seconds.
