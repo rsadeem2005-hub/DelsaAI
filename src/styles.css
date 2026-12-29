@@ -91,3 +91,8 @@ footer{height:54px;border-top:1px solid #8befff20;display:flex;align-items:cente
 .holo-hidden-talk i{position:absolute;right:8px;bottom:8px;width:5px;height:5px;border-radius:50%;background:transparent}
 .holo-hidden-talk.listening i{background:#22d8e8}
 .holo-hidden-talk.thinking i{background:#9c62ff}
+
+/* Holo mode: one large upright DELSA */
+.holo-single{position:absolute;inset:0;width:100%;height:100%}
+.holo-single img,.holo-single video{object-position:center;filter:none}
+.holo-hidden-talk{color:#7eeaf2;font-size:12px}

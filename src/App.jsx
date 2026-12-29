@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Mic, MicOff, Send, Volume2, VolumeX, RotateCcw, Sparkles, MessageCircle, Scan, Clock3, Maximize2 } from 'lucide-react';
 import Avatar from './Avatar.jsx';
 import HologramCross from './HologramCross.jsx';
+import HologramAvatar from './HologramAvatar.jsx';
 
 const greeting = { role: 'assistant', content: "Assalamu alaikum! I'm DELSA, your AI holographic assistant. Ask me anything about science, technology, AI or general knowledge!" };
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -159,8 +160,8 @@ export default function App() {
   const voices=window.speechSynthesis?.getVoices?.().filter(v=>v.lang.toLowerCase().startsWith('en'))||[];
 
   if (holoMode) return <main className="holo-only">
-    <HologramCross mood={mood} className="holo-display-grid" />
-    <button type="button" className={`holo-hidden-talk ${mood}`} onClick={hiddenPress} aria-label="Talk to DELSA"><i/></button>
+    <HologramAvatar mood={mood} className="holo-single" />
+    <button type="button" className={`holo-hidden-talk ${mood}`} onClick={hiddenPress} aria-label="Talk to DELSA"><i/>Talk to DELSA</button>
     <button type="button" className="holo-hidden-exit" aria-label="Hold to exit hologram mode"
       onPointerDown={()=>{exitHold.current=setTimeout(exitHolo,2000)}}
       onPointerUp={()=>clearTimeout(exitHold.current)} onPointerLeave={()=>clearTimeout(exitHold.current)} onPointerCancel={()=>clearTimeout(exitHold.current)}
